@@ -1,0 +1,6 @@
+room_id,environment_type,participant_count,description
+room-01,simulated_bachelor_unit,4,Furnished bachelor-unit layout constructed in the controlled collection room
+room-02,simulated_bachelor_unit,4,Furnished bachelor-unit layout constructed in the controlled collection room
+room-03,simulated_bachelor_unit,4,Furnished bachelor-unit layout constructed in the controlled collection room
+room-04,real_bachelor_unit,2,Furnished real bachelor-unit environment
+

@@ -1,0 +1,16 @@
+recording_id,room_id,subject_id,environment_type,relative_path
+room-01_sub-A,room-01,sub-A,simulated_bachelor_unit,recordings/room-01/sub-A
+room-01_sub-B,room-01,sub-B,simulated_bachelor_unit,recordings/room-01/sub-B
+room-01_sub-C,room-01,sub-C,simulated_bachelor_unit,recordings/room-01/sub-C
+room-01_sub-D,room-01,sub-D,simulated_bachelor_unit,recordings/room-01/sub-D
+room-02_sub-A,room-02,sub-A,simulated_bachelor_unit,recordings/room-02/sub-A
+room-02_sub-B,room-02,sub-B,simulated_bachelor_unit,recordings/room-02/sub-B
+room-02_sub-C,room-02,sub-C,simulated_bachelor_unit,recordings/room-02/sub-C
+room-02_sub-D,room-02,sub-D,simulated_bachelor_unit,recordings/room-02/sub-D
+room-03_sub-A,room-03,sub-A,simulated_bachelor_unit,recordings/room-03/sub-A
+room-03_sub-B,room-03,sub-B,simulated_bachelor_unit,recordings/room-03/sub-B
+room-03_sub-C,room-03,sub-C,simulated_bachelor_unit,recordings/room-03/sub-C
+room-03_sub-D,room-03,sub-D,simulated_bachelor_unit,recordings/room-03/sub-D
+room-04_sub-A,room-04,sub-A,real_bachelor_unit,recordings/room-04/sub-A
+room-04_sub-B,room-04,sub-B,real_bachelor_unit,recordings/room-04/sub-B
+

@@ -1,0 +1,37 @@
+# The dataset is distributed through an archival data repository, not Git.
+recordings/**
+!recordings/README.md
+
+# Dataset archives and checksum outputs
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+SHA256SUMS.txt
+
+# Derived data and experiment artifacts
+derived/
+outputs/
+results/
+checkpoints/
+logs/
+
+# Model artifacts
+*.pt
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

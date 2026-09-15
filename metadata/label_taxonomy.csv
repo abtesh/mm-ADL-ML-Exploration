@@ -1,0 +1,12 @@
+class_id,display_name
+0,Standing/Walking
+1,Falling
+2,Floor-to-Stand
+3,Stand-to-Sit
+4,Sit-to-Lie
+5,Lie-to-Sit
+6,Sit-to-Stand
+7,Sitting
+8,Lying Down
+9,Lying-on-Floor
+
