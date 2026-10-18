@@ -1,12 +1,11 @@
-class_id,display_name
-0,Standing/Walking
-1,Falling
-2,Floor-to-Stand
-3,Stand-to-Sit
-4,Sit-to-Lie
-5,Lie-to-Sit
-6,Sit-to-Stand
-7,Sitting
-8,Lying Down
-9,Lying-on-Floor
-
+class_id,raw_label,display_name,description
+0,Walking,Standing/Walking,The participant is standing still or walking.
+1,Falling,Falling,Transition from an upright posture to a lying or prone posture on the floor.
+2,Transition-LayFloor-to-Stand,Floor-to-Stand,Transition from a lying or prone posture on the floor to an upright standing posture.
+3,Transition-Stand-to-Sit,Stand-to-Sit,Transition from an upright standing posture to a seated posture on a chair.
+4,Transition-Sit-to-LayBed,Sit-to-Lie,Transition from a seated posture to a lying posture on a bed or sofa.
+5,Transition-LayBed-to-Sit,Lie-to-Sit,Transition from a lying posture on a bed or sofa to a seated posture.
+6,Transition-Sit-to-Stand,Sit-to-Stand,Transition from a seated posture to an upright standing posture.
+7,Sit-Stationary,Sitting,The participant maintains a seated posture on a chair.
+8,LayBed-Stationary,Lying Down,The participant maintains a supine or side-lying posture on a bed or sofa.
+9,LayFloor-Stationary,Lying-on-Floor,The participant maintains a lying or prone posture on the floor.

@@ -1,184 +1,172 @@
 # mm-ADL-Home
 
-> **Release status:** Repository documentation is under preparation. The dataset,
-> processing code, DOI, and associated paper citation are not yet publicly
-> available.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23456178.svg)](https://doi.org/10.5281/zenodo.23456178)
 
 **mm-ADL-Home** is a synchronized millimeter-wave (mmWave) radar point-cloud
 dataset for recognizing activities of daily living (ADLs) and fall-related
 movements across furnished residential environments. It extends the controlled,
-open-room setting of mm-ADL to more realistic home layouts in which furniture can
-introduce occlusion, multipath reflections, and changes in radar point-cloud
-quality.
+open-room setting of [mm-ADL](https://doi.org/10.5281/zenodo.22405011) to more
+realistic home layouts, where furniture can introduce occlusion, multipath
+reflections, and environment-dependent changes in radar point-cloud quality.
 
-The planned public release will preserve continuous participant–room recordings,
-frame-level activity annotations derived from synchronized RGB video, spatial
-location annotations, timestamps, and room floor plans. RGB videos were used for
-annotation and are not included in the planned public release.
+The release preserves complete continuous participant-room recordings,
+camera-derived frame-level activity annotations, synchronization timestamps,
+landmark-registration annotations, and floor-plan visualizations. Synchronized
+RGB videos were used for annotation but are not included in the public release.
+
+## Download
+
+The complete versioned dataset archive is available from Zenodo:
+
+> **mm-ADL-Home v1.0:** [https://doi.org/10.5281/zenodo.23456178](https://doi.org/10.5281/zenodo.23456178)
+
+The large recording files are not stored in this Git repository. This
+repository provides documentation, machine-readable metadata, label-alignment
+and visualization utilities, and supporting research code.
 
 ## Dataset at a glance
 
 | Item | Description |
 |---|---|
 | Participants | 4 pseudonymous participants (`sub-A` to `sub-D`) |
-| Environments | 4 furnished residential environments: 3 simulated bachelor-unit layouts and 1 real bachelor unit |
-| Participant–room pairs | 14 total; all 4 participants attended rooms 1–3, while `sub-A` and `sub-B` attended room 4 |
+| Environments | 4 furnished residential environments |
+| Participant-room pairs | 14 total; all participants attended rooms 1–3, while `sub-A` and `sub-B` attended room 4 |
+| Recording unit | One continuous participant-room recording of approximately 15–20 minutes |
 | Modality | Time-series mmWave radar point clouds |
 | Radar platform | Texas Instruments IWR6843ISK-ODS with MMWAVEICBOOST |
-| Recording style | Continuous daily-life sequences of approximately 15–20 minutes per participant–room pair |
-| Frame-level classes | 10 ADL, posture, transition, and fall-related classes |
-| Annotations | Frame-level activity labels, timestamps, spatial location annotations, and room floor plans |
-| Video release | Synchronized RGB video was used for annotation but will not be distributed |
+| Activity taxonomy | 10 frame-level ADL, posture, transition, and fall-related classes |
+| Spatial information | Landmark-registration annotations and floor-plan visualizations |
 
 ## Motivation
 
 Many cross-environment mmWave radar HAR datasets do not provide corresponding
-floor-plan information. mm-ADL-Home was collected to support research on whether
-explicit spatial context can improve generalization from controlled open-room
-data to furnished home environments without requiring target activity labels for
+floor-plan information. mm-ADL-Home supports research on whether explicit
+spatial context can improve generalization from controlled open-room data to
+furnished home environments without requiring target-domain activity labels for
 model adaptation.
 
 Compared with an empty room, furniture may occlude the participant and create
 complex multipath reflections. These effects can reduce point-cloud quality and
 produce domain shifts between collection environments.
 
-## Collection environments
+## Collection environments and protocol
 
 - `room-01`, `room-02`, and `room-03` are simulated bachelor-unit layouts
-  constructed within a 4 m × 8 m indoor room using furniture such as chairs,
-  desks, and a bed or sofa.
+  constructed within a 4 m × 8 m indoor room using residential furniture.
 - `room-04` is a real bachelor-unit environment.
-- `sub-A` through `sub-D` participated in the first three rooms.
-- Only `sub-A` and `sub-B` participated in `room-04`.
+- `sub-A` through `sub-D` participated in rooms 1–3; only `sub-A` and `sub-B`
+  participated in room 4.
 
-Room identifiers and participant identifiers are pseudonymous and do not expose
-the source folder names used during data collection.
+Each participant-room recording is a continuous daily-life sequence.
+Participants move freely within the furnished environment and perform standing,
+walking, kitchen-related movement, sitting, lying, fall, and floor-to-standing
+recovery activities. Sitting and lying periods simulate common activities such
+as watching television, reading, typing, using a mobile phone, and resting.
 
-## Recording protocol
+Each recording contains at least 10 instances of each activity class. Falls may
+occur at different usable locations rather than at one fixed location. The
+radar may produce few or no detected points while a participant remains
+stationary because moving-target processing can suppress stationary returns;
+this is an expected sensing characteristic.
 
-Each continuous sequence lasts approximately 15–20 minutes. Participants perform
-activities freely within the furnished environment, including:
+Room and participant identifiers are pseudonymous and do not expose the source
+names used during collection.
 
-- standing and walking associated with everyday movement and kitchen activity;
-- sitting on a chair or sofa while simulating activities such as watching
-  television, reading, typing, or using a mobile phone;
-- lying on a bed or sofa to simulate rest; and
-- fall and recovery movements.
+## Dataset contents
 
-Each activity class is represented at least 10 times within the corresponding
-collection protocol. Fall trials were performed separately at a shorter distance
-from the radar and included front-, left-, and right-facing orientations. The
-radar may produce few or no points during periods when a participant remains
-stationary, which is an expected property of the sensing modality rather than a
-missing-data correction performed by the release.
+Recordings are organized by environment and participant under
+`recordings/room-XX/sub-X/`. Each directory contains radar point clouds,
+camera-derived activity boundaries, synchronization timestamps,
+landmark-registration intervals, and a floor-plan visualization.
 
-## Activity taxonomy
+For the complete directory structure, exact CSV schemas, coordinate and
+timestamp conventions, activity-label alignment procedure, target identifiers,
+and landmark-registration method, see [`DATA_FORMAT.md`](DATA_FORMAT.md).
+Machine-readable definitions are provided in:
 
-mm-ADL-Home uses the same 10-class frame-level taxonomy as mm-ADL.
+- [`metadata/recording_manifest.csv`](metadata/recording_manifest.csv)
+- [`metadata/label_taxonomy.csv`](metadata/label_taxonomy.csv)
+- [`metadata/file_schemas.csv`](metadata/file_schemas.csv)
+- [`metadata/radar_configuration/`](metadata/radar_configuration/)
 
-| Class ID | Display name |
-|---:|---|
-| 0 | Standing/Walking |
-| 1 | Falling |
-| 2 | Floor-to-Stand |
-| 3 | Stand-to-Sit |
-| 4 | Sit-to-Lie |
-| 5 | Lie-to-Sit |
-| 6 | Sit-to-Stand |
-| 7 | Sitting |
-| 8 | Lying Down |
-| 9 | Lying-on-Floor |
+The shared 10-class taxonomy covers Standing/Walking, Falling,
+Floor-to-Stand, Stand-to-Sit, Sit-to-Lie, Lie-to-Sit, Sit-to-Stand, Sitting,
+Lying Down, and Lying-on-Floor. The authoritative IDs and raw-label mappings
+are defined in `metadata/label_taxonomy.csv`.
 
-The authoritative machine-readable mapping is provided in
-[`metadata/label_taxonomy.csv`](metadata/label_taxonomy.csv).
+## Utilities
 
-## Planned dataset layout
+Project camera-frame activity boundaries onto radar points using their shared
+Unix timestamps:
 
-The full data files will be distributed through the archival dataset record, not
-committed to GitHub. The planned archive layout is:
-
-```text
-mm-ADL-Home-v1.0/
-├── README.md
-├── DATASET_CARD.md
-├── DATA_FORMAT.md
-├── LICENSE-DATA
-├── recordings/
-│   └── room-XX/sub-X/
-│       ├── frame_labels.csv
-│       ├── location_annotations.csv
-│       ├── point_cloud.csv
-│       ├── timestamps.csv
-│       └── <floorplan-image>.png        # when included
-├── metadata/
-│   ├── recording_manifest.csv
-│   ├── room_manifest.csv
-│   ├── label_taxonomy.csv
-│   └── README.md
-└── scripts/
-    ├── verify_release.py
-    └── generate_checksums.py
+```bash
+python scripts/align_video_labels_to_radar_home.py --help
 ```
 
-Each participant–room folder contains one continuous recording. See
-[`DATA_FORMAT.md`](DATA_FORMAT.md) for the current file-level description. Exact
-column names, units, timestamp definitions, and synchronization rules will be
-documented and verified against the release files before publication.
+Visualize the resulting labeled radar point clouds:
 
-## Data and code availability
+```bash
+python scripts/visualize_labeled_radar_pointcloud_home.py --help
+```
 
-The dataset and experimental code are not yet publicly available. When the
-release is ready:
-
-1. the complete versioned dataset archive will be deposited on Zenodo;
-2. the Zenodo DOI and checksum information will be added here;
-3. processing and evaluation code will be added to this repository; and
-4. the recommended paper and dataset citations will be provided.
-
-The large recording files will remain outside Git history. This repository is
-intended to host documentation, metadata, lightweight utilities, and research
-code.
+The released raw CSV files are not modified by the intended alignment workflow.
+The dataset does not prescribe a fixed window length, stride, padding method,
+or window-labeling rule.
 
 ## Intended research uses
 
 mm-ADL-Home is intended to support research on:
 
 - cross-environment mmWave radar human activity recognition;
-- generalization from open-room to furnished-home environments;
+- generalization from controlled open rooms to furnished home environments;
 - floor-plan- and location-aware activity recognition;
 - domain adaptation and transfer learning for radar sensing;
-- temporal activity segmentation in continuous recordings; and
+- temporal activity segmentation in continuous recordings; 
 - fall-related activity recognition.
 
 ## Privacy and responsible use
 
-Participant identifiers are pseudonymous. The synchronized RGB videos used for
-manual annotation are not part of the planned public release. Radar point clouds
-can nevertheless contain behavioral or biometric information. Users must follow
-the applicable dataset license and all ethical, institutional, and legal
-requirements. Attempts to re-identify participants or connect pseudonymous
-recordings to real identities are prohibited.
-
-The study was reviewed by the University of Ottawa Research Ethics Board. The
-final public documentation will include the approved ethics wording and any
-release conditions required by the consent and data-governance materials.
+Participant identifiers are pseudonymous, and the synchronized RGB videos used
+for manual annotation are not included in the public release. The study was
+reviewed by the University of Ottawa Research Ethics Board.
 
 ## Relationship to mm-ADL
 
-mm-ADL provides controlled open-room recordings, whereas mm-ADL-Home provides
-continuous recordings in furnished residential environments. They share the
-same frame-level activity taxonomy and are intended to support evaluation of
-cross-environment generalization.
+[mm-ADL](https://doi.org/10.5281/zenodo.22405011) provides recordings from a
+controlled open-room environment, whereas mm-ADL-Home provides continuous
+recordings from furnished residential environments. The datasets use the same
+radar platform and frame-level activity taxonomy, supporting research on
+cross-environment generalization and adaptation.
 
 ## Citation
 
-The associated paper citation and Zenodo dataset citation will be added when
-they become publicly available. Please do not construct a citation from this
-development repository alone.
+If you use mm-ADL-Home, please cite the Zenodo dataset record:
+
+> Z. Han, X. Wang, C. Zhao, A. Mourad, and M. Bolic, “mm-ADL-Home: A
+> Cross-Environment Millimeter-Wave Radar Point-Cloud Dataset for Activities of
+> Daily Living in Furnished Homes,” Zenodo, version 1.0.0, 2026. doi:
+> [10.5281/zenodo.23456178](https://doi.org/10.5281/zenodo.23456178).
+
+```bibtex
+@dataset{han_2026_mm_adl_home,
+  author    = {Han, Zixiong and Wang, Xilai and Zhao, Chenzhe and
+               Mourad, Amr and Bolic, Miodrag},
+  title     = {{mm-ADL-Home: A Cross-Environment Millimeter-Wave Radar
+               Point-Cloud Dataset for Activities of Daily Living in
+               Furnished Homes}},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.23456178},
+  url       = {https://doi.org/10.5281/zenodo.23456178}
+}
+```
+
+The associated paper citation will be added when the paper becomes publicly
+available.
 
 ## License
 
-No public dataset or code license has yet been granted. See
-[`LICENSE-DATA`](LICENSE-DATA) for the current pre-release notice. Separate data
-and code licenses will be added before their respective public releases.
-
+The mm-ADL-Home dataset is licensed under the
+[Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+See [`LICENSE-DATA`](LICENSE-DATA) for the dataset license notice.

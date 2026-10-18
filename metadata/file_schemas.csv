@@ -1,0 +1,18 @@
+﻿filename,column,unit,description
+point_cloud.csv,Frame Number,,Radar processing-frame index. All detected points belonging to the same radar processing frame share this value.
+point_cloud.csv,X,m,Lateral (cross-range) Cartesian coordinate of the detected point in the radar coordinate frame.
+point_cloud.csv,Y,m,Forward-range (depth) Cartesian coordinate of the detected point in the radar coordinate frame.
+point_cloud.csv,Z,m,Vertical (elevation) Cartesian coordinate of the detected point in the radar coordinate frame.
+point_cloud.csv,velocity,m/s,Radial Doppler velocity of the detected point relative to the radar sensor.
+point_cloud.csv,snr,dB,Signal-to-noise ratio of the detected radar reflection.
+point_cloud.csv,elevation,rad,Elevation angle of the detected point relative to the radar horizontal plane.
+point_cloud.csv,azimuth,rad,Horizontal azimuth angle of the detected point in the radar x-y plane.
+point_cloud.csv,rangeVal,m,Radial range (three-dimensional distance) from the radar sensor to the detected point.
+point_cloud.csv,timestamp,s,"Unix epoch timestamp, in seconds, associated with the radar processing frame."
+point_cloud.csv,target_id,,Target-tracker association identifier for the detected point. Values 0-249 denote tracked targets; 253 denotes a point not associated because its SNR is too weak; 254 denotes a point outside the boundary of interest; and 255 denotes a point considered noise.
+frame_labels.csv,Frame,,Camera-frame index for which an activity annotation is provided.
+frame_labels.csv,Label,,Activity label assigned to the corresponding camera frame. Label names are defined in metadata/label_taxonomy.csv.
+timestamps.csv,Frame,,Camera-frame index used to associate camera-derived annotations with timestamps.
+timestamps.csv,Timestamp,s,"Unix epoch timestamp, in seconds, associated with the corresponding camera frame. This timestamp can be matched with point_cloud.csv timestamps to project camera-frame annotations onto radar frames."
+location_annotations.csv,Frame,,Camera-frame index marking the start or end of a landmark-registration interval.
+location_annotations.csv,Label,,"Landmark interval marker formatted as '<landmark> START' or '<landmark> END'. Landmark names include Table-Chair, Chair/Sofa, Bed/Sofa, Kitchen, Bath-Entry, and Room-Entry. During each interval, the subject remains at the landmark, and the mean x-y centroid of the associated radar point cloud is used as its registered coordinate. Table-Chair and Chair/Sofa map to sittable category 1 (paper display name: Chair/Sofa), while Bed/Sofa maps to lieable category 2 (paper display name: Bed/Couch). Kitchen, Bath-Entry, and Room-Entry are auxiliary floor-plan landmarks. The radar sensor is registered separately at (0,0)."
