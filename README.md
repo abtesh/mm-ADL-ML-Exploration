@@ -82,12 +82,6 @@ landmark-registration intervals, and a floor-plan visualization.
 For the complete directory structure, exact CSV schemas, coordinate and
 timestamp conventions, activity-label alignment procedure, target identifiers,
 and landmark-registration method, see [`DATA_FORMAT.md`](DATA_FORMAT.md).
-Machine-readable definitions are provided in:
-
-- [`metadata/recording_manifest.csv`](metadata/recording_manifest.csv)
-- [`metadata/label_taxonomy.csv`](metadata/label_taxonomy.csv)
-- [`metadata/file_schemas.csv`](metadata/file_schemas.csv)
-- [`metadata/radar_configuration/`](metadata/radar_configuration/)
 
 The shared 10-class taxonomy covers Standing/Walking, Falling,
 Floor-to-Stand, Stand-to-Sit, Sit-to-Lie, Lie-to-Sit, Sit-to-Stand, Sitting,
@@ -129,14 +123,6 @@ mm-ADL-Home is intended to support research on:
 Participant identifiers are pseudonymous, and the synchronized RGB videos used
 for manual annotation are not included in the public release. The study was
 reviewed by the University of Ottawa Research Ethics Board.
-
-## Relationship to mm-ADL
-
-[mm-ADL](https://doi.org/10.5281/zenodo.22405011) provides recordings from a
-controlled open-room environment, whereas mm-ADL-Home provides continuous
-recordings from furnished residential environments. The datasets use the same
-radar platform and frame-level activity taxonomy, supporting research on
-cross-environment generalization and adaptation.
 
 ## Citation
 
