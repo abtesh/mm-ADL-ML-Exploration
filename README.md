@@ -1,6 +1,7 @@
 # mm-ADL-Home
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23456178.svg)](https://doi.org/10.5281/zenodo.23456178)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.19640-b31b1b.svg)](https://arxiv.org/abs/2611.19640)
 
 **mm-ADL-Home** is a synchronized millimeter-wave (mmWave) radar point-cloud
 dataset for recognizing activities of daily living (ADLs) and fall-related
@@ -126,7 +127,31 @@ reviewed by the University of Ottawa Research Ethics Board.
 
 ## Citation
 
-If you use mm-ADL-Home, please cite the Zenodo dataset record:
+If you use mm-ADL-Home, please cite both the associated paper and the Zenodo
+dataset record.
+
+### Associated paper
+
+> Z. Han, X. Wang, C. Zhao, A. Mourad, and M. Bolic, “Floorplan-Context-Aware
+> Cross-Environment Human Activity Recognition from mmWave Radar Point Clouds,”
+> arXiv:2611.19640, 2026. Available:
+> [https://arxiv.org/abs/2611.19640](https://arxiv.org/abs/2611.19640).
+
+```bibtex
+@misc{han2026floorplancontextaware,
+  title         = {Floorplan-Context-Aware Cross-Environment Human Activity
+                   Recognition from mmWave Radar Point Clouds},
+  author        = {Han, Zixiong and Wang, Xilai and Zhao, Chenzhe and
+                   Mourad, Amr and Bolic, Miodrag},
+  year          = {2026},
+  eprint        = {2611.19640},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.19640}
+}
+```
+
+### Dataset
 
 > Z. Han, X. Wang, C. Zhao, A. Mourad, and M. Bolic, “mm-ADL-Home: A
 > Cross-Environment Millimeter-Wave Radar Point-Cloud Dataset for Activities of
@@ -148,8 +173,6 @@ If you use mm-ADL-Home, please cite the Zenodo dataset record:
 }
 ```
 
-The associated paper citation will be added when the paper becomes publicly
-available.
 
 ## License
 
